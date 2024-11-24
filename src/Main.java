@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         User firstUser = new User(1, "Михаил Терентьев", "materentev", "qwerty", "rab it centre", 21);
         User secondUser = new User(1, "Михаил Терентьев", "materentev", "qwerty", "rab it centre", 21);
-        User thirdUser = new User(2, "Алексей Киреев", "alexeykireev", "qwerty", "itpark, pivo, sex v popu, boss", 31);
+        User thirdUser = new User(2, "Алексей Киреев", "alexeykireev", "qwerty", "itpark, pivo, sex v popu, boss, Тайланд", 31);
         System.out.println("First toString: " + firstUser);
         System.out.println("Second toString: " + secondUser);
         System.out.println("Third toString: " + thirdUser);

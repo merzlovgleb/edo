@@ -73,6 +73,19 @@ public class User {
     }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false; // if (o == null || ! (o instanceof User)))
+        User user = (User) o;
+        return id == user.id &&
+                age == user.age &&
+                fullName.equals(user.fullName) &&
+                username.equals(user.username) &&
+                password.equals(user.password) &&
+                position.equals(user.position);
+    }
+
+    @Override
     public String toString() {
         return "User{" +
                 "id=" + id +

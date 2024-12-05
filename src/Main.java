@@ -13,8 +13,14 @@ public class Main {
 
         System.out.println("First equals second: " + firstUser.equals(secondUser));
         System.out.println("First equals third: " + firstUser.equals(thirdUser));
+
+        User user2 = new User(1, "dsada", "dsadas", "dsaddas", "dsadas", 48);
+        user2.setId(100);
+
+        System.out.println(user2.getId());
+
         /*User user = new User("Мария Булакина", 48);
-        User user2 = new User("Мария Булакина", 48);
+
         System.out.println(user.hashCode());
         System.out.println(user2.hashCode());*/
 //        452B3A41

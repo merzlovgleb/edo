@@ -38,4 +38,9 @@ public class FileEntity {
     public String getPasswordHash() {
         return passwordHash;
     }
+
+    @Override
+    public String toString() {
+        return "FileEntity [fileName=" + fileName + ", owner=" + owner + ", content=" + content + "]";
+    }
 }

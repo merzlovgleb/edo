@@ -1,5 +1,6 @@
 package fileManagement;
 
+import collections.ArrayList;
 import fileManagement.entity.FileEntity;
 
 import java.io.*;
@@ -9,8 +10,30 @@ import java.nio.file.Path;
 // класс, описывающий use-case из нашей схемы
 public class FileService {
     private String baseFilesPath = "uploads";
+    private ArrayList fileList = new ArrayList();
+
+    /*public void createDirectory() {
+        Path pathToFolderUploads = Path.of(baseFilesPath);
+        if (!Files.exists(pathToFolderUploads) ) {
+            new File(baseFilesPath).mkdir();
+        }
+    }*/
+
+    public void createDirectory() {
+        Path pathToFolderUploads = Path.of(baseFilesPath);
+
+        if (isDirectoryExists(pathToFolderUploads)) return;
+
+        new File(baseFilesPath).mkdir();
+    }
+
+    private boolean isDirectoryExists(Path pathToDirectory) {
+        return Files.exists(pathToDirectory);
+    }
 
     public void createFile(String fileName, String owner, String content, String password) {
+        createDirectory();
+
         Path pathToFile = Path.of(baseFilesPath, fileName);
 
         Path createdFile = null;
@@ -34,6 +57,6 @@ public class FileService {
         }
 
         FileEntity savedFile = new FileEntity(pathToFile.getFileName(), owner, content, password);
-
+        fileList.add(savedFile);
     }
 }

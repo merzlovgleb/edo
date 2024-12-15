@@ -1,12 +1,16 @@
 package fileManagement.entity;
 
+import fileManagement.FileService;
+
 import java.nio.file.Path;
+import java.util.Objects;
 
 public class FileEntity {
     private Path fileName;
     private String owner;
     private String content;
     private String passwordHash;
+
 
     public FileEntity(Path fileName, String owner, String content, String passwordHash) {
         this.fileName = fileName;
@@ -37,6 +41,17 @@ public class FileEntity {
 
     public String getPasswordHash() {
         return passwordHash;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof FileEntity that)) return false;
+        return Objects.equals(fileName, that.fileName) && Objects.equals(owner, that.owner) && Objects.equals(content, that.content) && Objects.equals(passwordHash, that.passwordHash);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(fileName, owner, content, passwordHash);
     }
 
     @Override

@@ -1,4 +1,5 @@
-import entities.User;
+import collections.ArrayList;
+import fileManagement.entity.FileEntity;
 
 import java.io.File;
 import java.io.IOException;
@@ -12,7 +13,7 @@ public class Main {
     static void walkThroughDirectory(Path pathToDirectory, int level) {
         try (DirectoryStream<Path> filesIntoSrc = Files.newDirectoryStream(pathToDirectory)) {
             for (Path file : filesIntoSrc) {
-                String indent = " ".repeat(level * 4);
+                String indent = " ".repeat(level * 10);
                 if (Files.isDirectory(file)) {
                     System.out.println(indent + "[Директория] " + file.getFileName());
                     walkThroughDirectory(file, level + 1); // Рекурсивный вызов с увеличением уровня
@@ -24,6 +25,9 @@ public class Main {
             System.err.println("Ошибка при обработке директории: " + pathToDirectory);
             exception.printStackTrace();
         }
+
+//        File.separator
+//        "\\"
     }
 
     public static void main(String[] args) {
@@ -93,6 +97,21 @@ public class Main {
 
         walkThroughDirectory(somePath, 0);
 
+        ArrayList list = new ArrayList(2);
+        var file = new FileEntity(Path.of("dd"), "TO DELETE", "dsadsa", "dsadas");
+
+        list.add(file);
+
+        list.add(new FileEntity(Path.of("dd"), "dsda", "dsadsa", "dsadas"));
+        System.out.println(list);
+        list.add(new FileEntity(Path.of("dd"), "dsda", "dsadsa", "dsadas"));
+        System.out.println(list);
+        list.add(new FileEntity(Path.of("dd"), "dsda", "dsadsa", "dsadas"));
+        list.add(new FileEntity(Path.of("dd"), "dsda", "dsadsa", "dsadas"));
+
+        System.out.println("Массив перед удалением: " + list);
+        list.remove(file);
+        System.out.println("Массив после удалением: " + list);
 //        MAC/LINUX /Users/ivanberezuckij/work/it-park/lessons/edo;
 //        WINDA: C:\Users\ivanberezuckij\work\it-park\lessons\edo;
     }

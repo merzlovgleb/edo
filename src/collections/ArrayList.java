@@ -106,4 +106,8 @@ public class ArrayList {
 
         throw new IllegalArgumentException("Такой элемент не существует в массиве");
     }
+
+    public int getSize() {
+        return size;
+    }
 }

@@ -5,25 +5,27 @@ import fileManagement.entity.FileEntity;
 import java.util.Arrays;
 
 /**
+ * ЕСЛИ ЧТО ТЕМА НАЗЫВАЕТСЯ МОЧААААА. КЭТПЧУИН МОЧА.
+ *
  * @fileEntities - поле в котором лежат элементы
  * @size - кол-во не пустых элементов в массиве fileEntities
  * @capacity - размер массива (то что указывается в new)
  */
-public class ArrayList {
+public class ArrayList<T> {
     private int size;
     private int capacity = 4;
-    private FileEntity[] fileEntities;
+    private T[] elements;
 
     public ArrayList(int capacity) {
         this.capacity = capacity;
-        fileEntities = new FileEntity[capacity];
+        elements = (T[]) new Object[capacity];
     }
 
     public ArrayList() {
-        fileEntities = new FileEntity[capacity];
+        elements = (T[]) new Object[capacity];
     }
 
-    public void add(FileEntity element) {
+    public void add(T element) {
 //        capacity = 100;
 //        size = 101;
 
@@ -31,7 +33,7 @@ public class ArrayList {
             resize();
         }
 
-        fileEntities[size] = element;
+        elements[size] = element;
         size++;
     }
 
@@ -47,30 +49,38 @@ public class ArrayList {
      * </ol>
      * </p>
      *
-     * @see #fileEntities
+     * @see #elements
      * @see #capacity
      */
     private void resize() {
-        FileEntity[] newFileEntities = new FileEntity[capacity * 2];
+        var newFileEntities = (T[]) new Object[capacity * 2];
 
         for (int i = 0; i < capacity; i++) {
-            newFileEntities[i] = fileEntities[i];
+            newFileEntities[i] = elements[i];
         }
 
         capacity = capacity * 2;
-        fileEntities = newFileEntities;
+        elements = newFileEntities;
     }
 
-    public void remove(FileEntity element) {
+    public void remove(T element) {
         for (int i = 0; i < size; i++) {
-            if (fileEntities[i].equals(element)) {
-                for (int j = i; j<size;j++) {
-                    fileEntities[j] = fileEntities[j + 1];
+            if (elements[i].equals(element)) {
+                for (int j = i; j < size; j++) {
+                    elements[j] = elements[j + 1];
                 }
                 size--;
                 i++;
             }
         }
+    }
+
+    public <CustomType> boolean getType(CustomType obj) {
+        String a = "hello";
+        // a.getClass().getName(); -> String
+        System.out.println(obj.getClass().getName());
+        System.out.println(obj.getClass());
+        return obj.getClass() == this.getClass();
     }
 
     /**
@@ -80,12 +90,12 @@ public class ArrayList {
      * @return элемент
      * @throws ArrayIndexOutOfBoundsException если индекс вне диапазона
      */
-    public FileEntity get(int index) {
+    public T get(int index) {
         if (index < 0 || index > capacity) {
             throw new ArrayIndexOutOfBoundsException("Ваш индекс находится вне диапазона");
         }
 
-        return fileEntities[index];
+        return elements[index];
     }
 
     @Override
@@ -93,13 +103,13 @@ public class ArrayList {
         return "ArrayList{" +
                 "size=" + size +
                 ", capacity=" + capacity +
-                ", fileEntities=" + Arrays.toString(fileEntities) +
+                ", fileEntities=" + Arrays.toString(elements) +
                 '}';
     }
 
-    public int getByValue(FileEntity element) {
+    public int getByValue(T element) {
         for (int i = 0; i < size; i++) {
-            if (fileEntities[i].equals(element)) {
+            if (elements[i].equals(element)) {
                 return i;
             }
         }

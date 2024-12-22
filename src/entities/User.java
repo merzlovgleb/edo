@@ -10,12 +10,12 @@ import java.util.Objects;
 
 public class User {
     private String userId;
-    private ArrayList files;
+    private ArrayList<FileEntity> files;
     private String fullName;
     private int age;
     private Role role;
 
-    public User(String userId, ArrayList files, String fullName, int age, Role role) {
+    public User(String userId, ArrayList<FileEntity> files, String fullName, int age, Role role) {
         this.userId = userId;
         this.files = files;
         this.fullName = fullName;
@@ -42,17 +42,20 @@ public class User {
         files.remove(file);
     }
 
-
-    private FileEntity getFileByName(String fileName) throws FileNotFoundException {
+    private FileEntity getFileByName(String fileName) {
         for (int i = 0; i < files.getSize(); i++) {
             FileEntity file = files.get(i);
             Path filePath = file.getFileName();
             String fileToString = filePath.toString();
-            if (fileToString.equals(fileName)) {
+            if (fileToString.equals(fileName) && hasAccess(file)) {
                 return file;
             }
         }
-        throw new FileNotFoundException("File not found");
+        throw new IllegalArgumentException("You don't have access to the file");
+    }
+
+    private boolean hasAccess(FileEntity file) {
+        return file.getOwner() != null && file.getOwner().getUserId().equals(this.userId);
     }
 
     @Override

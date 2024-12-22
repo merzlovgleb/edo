@@ -1,5 +1,6 @@
 package fileManagement.entity;
 
+import entities.User;
 import fileManagement.FileService;
 
 import java.nio.file.Path;
@@ -7,16 +8,25 @@ import java.util.Objects;
 
 public class FileEntity {
     private Path fileName;
-    private String owner;
+    private User owner;
     private String content;
     private String passwordHash;
 
 
-    public FileEntity(Path fileName, String owner, String content, String passwordHash) {
+
+    public FileEntity(Path fileName, User owner, String content, String passwordHash) {
         this.fileName = fileName;
         this.owner = owner;
         this.content = content;
         this.passwordHash = passwordHash;
+    }
+
+    public User getOwner() {
+        return owner;
+    }
+
+    public void setOwner(User owner) {
+        this.owner = owner;
     }
 
     public Path getFileName() {
@@ -27,13 +37,6 @@ public class FileEntity {
         this.fileName = fileName;
     }
 
-    public String getOwner() {
-        return owner;
-    }
-
-    public void setOwner(String owner) {
-        this.owner = owner;
-    }
 
     public String getContent() {
         return content;

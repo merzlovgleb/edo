@@ -1,6 +1,8 @@
 package fileManagement;
 
 import collections.ArrayList;
+import entities.Role;
+import entities.User;
 import fileManagement.entity.FileEntity;
 
 import java.io.*;
@@ -56,7 +58,18 @@ public class FileService {
             System.out.println("Произошла ошибка при записи контента в файл: " + e.getMessage());
         }
 
-        FileEntity savedFile = new FileEntity(pathToFile.getFileName(), owner, content, password);
+        FileEntity savedFile = new FileEntity(
+                pathToFile.getFileName(),
+                new User(
+                        "dsadasdas",
+                        new ArrayList<>(),
+                        "dasdas",
+                        2,
+                        Role.User
+                ),
+                content,
+                password
+        );
         fileList.add(savedFile);
     }
 }

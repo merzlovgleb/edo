@@ -19,10 +19,6 @@ public class FileEntity {
         this.passwordHash = passwordHash;
     }
 
-    public String getContent() {
-        return content;
-    }
-
     public Path getFileName() {
         return fileName;
     }
@@ -39,8 +35,20 @@ public class FileEntity {
         this.owner = owner;
     }
 
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
     public String getPasswordHash() {
         return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 
     @Override

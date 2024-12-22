@@ -1,33 +1,86 @@
 package entities;
 
+import collections.ArrayList;
+import fileManagement.entity.FileEntity;
+
+import java.io.FileNotFoundException;
+import java.nio.file.Path;
+import java.util.Objects;
+
+
 public class User {
-    private int id;
-
+    private String userId;
+    private ArrayList files;
     private String fullName;
-    private String username;
-    private String password;
-
-    private String position;
-
     private int age;
+    private Role role;
 
-    public User(int id, String fullName, String username, String password, String position, int age) {
-        this.id = id;
+    public User(String userId, ArrayList files, String fullName, int age, Role role) {
+        this.userId = userId;
+        this.files = files;
         this.fullName = fullName;
-        this.username = username;
-        this.password = password;
-        this.position = position;
         this.age = age;
+        this.role = role;
     }
 
-    public int getId() {
-        return id;
+    void addFile(FileEntity file) {
+        files.add(file);
     }
 
-    public void setId(int id) {
-        if (id < 0) throw new IllegalArgumentException("Айди должно быть положительным");
+    String viewFile(String fileName) throws FileNotFoundException {
+        FileEntity file = getFileByName(fileName);
+        return file.getContent();
+    }
 
-        this.id = id;
+    void editFile(String fileName, String newContent) throws FileNotFoundException {
+        FileEntity file = getFileByName(fileName);
+        file.setContent(newContent);
+    }
+
+    void deleteFile(String fileName) throws FileNotFoundException {
+        FileEntity file = getFileByName(fileName);
+        files.remove(file);
+    }
+
+
+    private FileEntity getFileByName(String fileName) throws FileNotFoundException {
+        for (int i = 0; i < files.getSize(); i++) {
+            FileEntity file = files.get(i);
+            Path filePath = file.getFileName();
+            String fileToString = filePath.toString();
+            if (fileToString.equals(fileName)) {
+                return file;
+            }
+        }
+        throw new FileNotFoundException("File not found");
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof User user)) return false;
+        return age == user.age && Objects.equals(userId, user.userId) && Objects.equals(files, user.files) && Objects.equals(fullName, user.fullName) && role == user.role;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(userId, files, fullName, age, role);
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public ArrayList getFiles() {
+        return files;
+    }
+
+    public void setFiles(ArrayList files) {
+        this.files = files;
     }
 
     public String getFullName() {
@@ -38,62 +91,19 @@ public class User {
         this.fullName = fullName;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getPosition() {
-        return position;
-    }
-
-    public void setPosition(String position) {
-        this.position = position;
-    }
-
     public int getAge() {
         return age;
     }
 
     public void setAge(int age) {
-        if (age < 18) throw new IllegalArgumentException("Малыш, иди подрасти, ты еще маленький");
-
         this.age = age;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false; // if (o == null || ! (o instanceof User)))
-        User user = (User) o;
-        return id == user.id &&
-                age == user.age &&
-                fullName.equals(user.fullName) &&
-                username.equals(user.username) &&
-                password.equals(user.password) &&
-                position.equals(user.position);
+    public Role getRole() {
+        return role;
     }
 
-    @Override
-    public String toString() {
-        return "User{" +
-                "id=" + id +
-                ", fullName='" + fullName + '\'' +
-                ", username='" + username + '\'' +
-                ", password='" + password + '\'' +
-                ", position='" + position + '\'' +
-                ", age=" + age +
-                '}';
+    public void setRole(Role role) {
+        this.role = role;
     }
 }

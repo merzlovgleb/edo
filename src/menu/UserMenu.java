@@ -12,7 +12,7 @@ public class UserMenu implements Menu {
     }
 
     @Override
-    public <Response, Request> Response handle(Request request) {
+    public <Response> Response handle(int request) {
         return null;
     }
 }

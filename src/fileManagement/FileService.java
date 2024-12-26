@@ -65,7 +65,9 @@ public class FileService {
                         new ArrayList<>(),
                         "dasdas",
                         2,
-                        Role.User
+                        Role.User,
+                        null,
+                        null
                 ),
                 content,
                 password

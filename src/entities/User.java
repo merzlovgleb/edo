@@ -14,13 +14,37 @@ public class User {
     private String fullName;
     private int age;
     private Role role;
+    private String login;
+    private String password;
 
-    public User(String userId, ArrayList<FileEntity> files, String fullName, int age, Role role) {
+    public User(String userId, ArrayList<FileEntity> files, String fullName, int age, Role role, String login, String password) {
         this.userId = userId;
         this.files = files;
         this.fullName = fullName;
         this.age = age;
         this.role = role;
+        this.login = login;
+        this.password = password;
+    }
+
+    public void setFiles(ArrayList<FileEntity> files) {
+        this.files = files;
+    }
+
+    public String getLogin() {
+        return login;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     void addFile(FileEntity file) {
@@ -78,12 +102,8 @@ public class User {
         this.userId = userId;
     }
 
-    public ArrayList getFiles() {
+    public ArrayList<FileEntity> getFiles() {
         return files;
-    }
-
-    public void setFiles(ArrayList files) {
-        this.files = files;
     }
 
     public String getFullName() {

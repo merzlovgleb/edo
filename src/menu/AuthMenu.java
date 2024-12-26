@@ -1,6 +1,16 @@
 package menu;
 
+import collections.ArrayList;
+import menu.handlers.Handler;
+import menu.handlers.auth.AuthHandler;
+import menu.handlers.auth.SignUpHandler;
+
 public class AuthMenu implements Menu {
+    private ArrayList<Handler> handlers = new ArrayList<>() {{
+        add(new AuthHandler());
+        add(new SignUpHandler());
+    }};
+
     @Override
     public void display() {
         System.out.println("""
@@ -9,13 +19,11 @@ public class AuthMenu implements Menu {
                 Команды:
                 1) /auth - авторизоваться
                 2) /signup - зарегистрироваться
-                3) /file Перейти к управлению файлами
-                4) /user Перейти к управлению пользователем 
                 """);
     }
 
     @Override
-    public <Response, Request> Response handle(Request request) {
-        return null;
+    public Object handle(int request) {
+        return handlers.get(request - 1).handle();
     }
 }

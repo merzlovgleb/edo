@@ -1,7 +1,9 @@
 package menu;
 
+import menu.handlers.Handler;
+
 public interface Menu {
     void display();
 
-    <Response, Request> Response handle(Request request);
+    <Response> Response handle(int request);
 }

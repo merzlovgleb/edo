@@ -12,6 +12,7 @@ import java.nio.file.Path;
 // класс, описывающий use-case из нашей схемы
 public class FileService {
     private String baseFilesPath = "uploads";
+    private String serializePath = "data.ser";
     private ArrayList fileList = new ArrayList();
 
     /*public void createDirectory() {
@@ -20,6 +21,33 @@ public class FileService {
             new File(baseFilesPath).mkdir();
         }
     }*/
+
+    public void serialize(ArrayList<User> users) throws IOException {
+        createDirectory();
+
+        Path pathToSerializeFile = Path.of(baseFilesPath, serializePath);
+
+        FileOutputStream fileOutputStream = new FileOutputStream(
+                pathToSerializeFile.toFile()
+        );
+
+        ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputStream);
+
+        objectOutputStream.writeObject(users);
+    }
+
+    public ArrayList<User> deserialize() throws IOException, ClassNotFoundException {
+        Path pathToSerializeFile = Path.of(baseFilesPath, serializePath);
+
+        FileInputStream fileInputStream = new FileInputStream(
+                pathToSerializeFile.toFile()
+        );
+
+        ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
+
+        ArrayList<User> users = (ArrayList<User>) objectInputStream.readObject();
+        return users;
+    }
 
     public void createDirectory() {
         Path pathToFolderUploads = Path.of(baseFilesPath);

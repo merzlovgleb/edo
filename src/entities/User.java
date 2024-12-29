@@ -4,11 +4,12 @@ import collections.ArrayList;
 import fileManagement.entity.FileEntity;
 
 import java.io.FileNotFoundException;
+import java.io.Serializable;
 import java.nio.file.Path;
 import java.util.Objects;
 
 
-public class User {
+public class User implements Serializable {
     private String userId;
     private ArrayList<FileEntity> files;
     private String fullName;
@@ -16,6 +17,9 @@ public class User {
     private Role role;
     private String login;
     private String password;
+
+    private static final long serialVersionUID = 12214343L;
+
 
     public User(String userId, ArrayList<FileEntity> files, String fullName, int age, Role role, String login, String password) {
         this.userId = userId;
@@ -128,5 +132,18 @@ public class User {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "userId='" + userId + '\'' +
+                ", files=" + files +
+                ", fullName='" + fullName + '\'' +
+                ", age=" + age +
+                ", role=" + role +
+                ", login='" + login + '\'' +
+                ", password='" + password + '\'' +
+                '}';
     }
 }

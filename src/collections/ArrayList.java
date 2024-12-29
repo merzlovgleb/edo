@@ -2,6 +2,7 @@ package collections;
 
 import fileManagement.entity.FileEntity;
 
+import java.io.Serializable;
 import java.util.Arrays;
 
 /**
@@ -11,10 +12,13 @@ import java.util.Arrays;
  * @size - кол-во не пустых элементов в массиве fileEntities
  * @capacity - размер массива (то что указывается в new)
  */
-public class ArrayList<T> {
+public class ArrayList<T> implements Serializable {
     private int size;
     private int capacity = 4;
     private T[] elements;
+
+    private static final long serialVersionUID = 13434343L;
+
 
     public ArrayList(int capacity) {
         this.capacity = capacity;

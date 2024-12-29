@@ -1,18 +1,18 @@
 package fileManagement.entity;
 
 import entities.User;
-import fileManagement.FileService;
 
+import java.io.Serializable;
 import java.nio.file.Path;
 import java.util.Objects;
 
-public class FileEntity {
+public class FileEntity implements Serializable {
     private Path fileName;
     private User owner;
     private String content;
     private String passwordHash;
 
-
+    private static final long serialVersionUID = 19912343L;
 
     public FileEntity(Path fileName, User owner, String content, String passwordHash) {
         this.fileName = fileName;

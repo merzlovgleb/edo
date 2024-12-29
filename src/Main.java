@@ -1,4 +1,5 @@
 import collections.ArrayList;
+import database.Db;
 import menu.AuthMenu;
 import menu.FileMenu;
 import menu.Menu;
@@ -34,7 +35,21 @@ public class Main {
 //        "\\"
     }
 
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException, InterruptedException {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("Shutting down gracefully...");
+
+            Db.serialize();
+            try {
+                Thread.sleep(5000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }));
+
+        Db.deserialize();
+        System.out.println(Db.users);
+
         ArrayList<Menu> menus = new ArrayList<>() {{
             add(new AuthMenu());
             add(new FileMenu());
@@ -46,5 +61,6 @@ public class Main {
 
         int command = Integer.valueOf(Utils.br.readLine());
         menu.handle(command);
+//        Db.serialize();
     }
 }

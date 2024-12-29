@@ -59,6 +59,7 @@ public class SignUpHandler implements Handler {
         }*/
 
         Role chosedRole;
+
         try {
             int roleIndex = Integer.parseInt(Utils.br.readLine());
             chosedRole = allRoles[roleIndex];
